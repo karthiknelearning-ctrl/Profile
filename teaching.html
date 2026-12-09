@@ -12,318 +12,54 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
 <style>
-:root{
---navy:#041B54;
---gold:#E6A21A;
---light:#F8FAFC;
---text:#111827;
---muted:#6B7280;
-}
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-
-body{
-font-family:'Inter',sans-serif;
-background:#F8FAFC;
-color:var(--text);
-}
-
-h1,h2,h3,h4,h5{
-font-family:'Playfair Display',serif;
-}
-
-.navbar{
-background:linear-gradient(90deg,#02133D,#041B54);
-padding:22px 0;
-}
-
-.navbar-brand{
-font-size:2rem;
-font-weight:700;
-color:white !important;
-}
-
-.nav-link{
-color:white !important;
-margin-left:28px;
-font-weight:500;
-position:relative;
-}
-
-.nav-link.active,
-.nav-link:hover{
-color:#FDBA18 !important;
-}
-
-.nav-link.active::after{
-content:'';
-position:absolute;
-left:0;
-bottom:-12px;
-width:100%;
-height:3px;
-background:#FDBA18;
-}
-
-.hero{
-padding:110px 0 90px;
-background:linear-gradient(135deg,#FFFFFF 0%,#EEF3FF 100%);
-position:relative;
-overflow:hidden;
-}
-
-.hero::before{
-content:'';
-position:absolute;
-right:-120px;
-top:-120px;
-width:380px;
-height:380px;
-background:radial-gradient(circle,rgba(4,27,84,0.08),transparent 70%);
-}
-
-.hero h1{
-font-size:4.5rem;
-color:var(--navy);
-margin-bottom:20px;
-}
-
-.hero p{
-font-size:1.1rem;
-line-height:1.9;
-color:#4B5563;
-max-width:720px;
-}
-
-.hero-icon{
-text-align:center;
-}
-
-.hero-icon i{
-font-size:20rem;
-color:rgba(4,27,84,0.9);
-}
-
-.section{
-padding:90px 0;
-}
-
-.section-title{
-font-size:2.5rem;
-color:var(--navy);
-margin-bottom:18px;
-}
-
-.title-line{
-width:85px;
-height:5px;
-background:var(--gold);
-border-radius:10px;
-margin-bottom:28px;
-}
-
-.subject-card{
-background:white;
-padding:35px;
-border-radius:28px;
-box-shadow:0 15px 35px rgba(0,0,0,0.05);
-height:100%;
-transition:0.3s;
-}
-
-.subject-card:hover{
-transform:translateY(-8px);
-}
-
-.subject-icon{
-width:80px;
-height:80px;
-border-radius:50%;
-background:var(--navy);
-color:white;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:2rem;
-margin-bottom:25px;
-}
-
-.subject-card h4{
-color:var(--navy);
-margin-bottom:15px;
-}
-
-.subject-card p{
-color:#6B7280;
-line-height:1.8;
-margin-bottom:22px;
-}
-
-.subject-meta{
-display:flex;
-gap:14px;
-flex-wrap:wrap;
-margin-bottom:25px;
-}
-
-.subject-meta span{
-background:#EEF3FF;
-padding:10px 18px;
-border-radius:30px;
-font-size:0.9rem;
-font-weight:600;
-color:var(--navy);
-}
-
-.open-btn{
-display:inline-flex;
-align-items:center;
-gap:10px;
-padding:14px 28px;
-background:linear-gradient(90deg,#02133D,#041B54);
-color:white;
-text-decoration:none;
-border-radius:14px;
-font-weight:600;
-transition:0.3s;
-}
-
-.open-btn:hover{
-background:linear-gradient(90deg,#041B54,#06246E);
-transform:translateY(-2px);
-}
-
-.flipbook-section{
-background:white;
-padding:50px;
-border-radius:32px;
-box-shadow:0 15px 35px rgba(0,0,0,0.05);
-}
-
-.flipbook-preview{
-background:#EEF3FF;
-border-radius:28px;
-padding:40px;
-text-align:center;
-}
-
-.flipbook-preview i{
-font-size:7rem;
-color:var(--navy);
-margin-bottom:20px;
-}
-
-.flipbook-preview h3{
-color:var(--navy);
-margin-bottom:15px;
-}
-
-.flipbook-preview p{
-color:#6B7280;
-line-height:1.9;
-max-width:700px;
-margin:auto;
-}
-
-.features-grid{
-margin-top:45px;
-}
-
-.feature-box{
-background:#F8FAFC;
-padding:30px;
-border-radius:24px;
-text-align:center;
-height:100%;
-}
-
-.feature-box i{
-font-size:2.3rem;
-color:var(--gold);
-margin-bottom:18px;
-}
-
-.feature-box h5{
-color:var(--navy);
-margin-bottom:12px;
-}
-
-.feature-box p{
-color:#6B7280;
-line-height:1.8;
-}
-
-.footer{
-background:linear-gradient(90deg,#02133D,#041B54);
-padding:55px 0 20px;
-color:white;
-}
-
-.footer-title{
-font-size:2rem;
-font-weight:700;
-margin-bottom:14px;
-}
-
-.footer p{
-color:#E5E7EB;
-line-height:1.8;
-}
-
-.footer-links a{
-display:block;
-text-decoration:none;
-color:#E5E7EB;
-margin-bottom:10px;
-}
-
-.social-icons{
-display:flex;
-gap:12px;
-margin-top:18px;
-}
-
-.social-icons a{
-width:48px;
-height:48px;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-text-decoration:none;
-color:white;
-font-weight:700;
-}
-
+:root{--navy:#041B54;--gold:#E6A21A;--light:#F8FAFC;--text:#111827;--muted:#6B7280;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:#F8FAFC;color:var(--text);}
+h1,h2,h3,h4,h5{font-family:'Playfair Display',serif;}
+.navbar{background:linear-gradient(90deg,#02133D,#041B54);padding:22px 0;}
+.navbar-brand{font-size:2rem;font-weight:700;color:white !important;}
+.nav-link{color:white !important;margin-left:28px;font-weight:500;position:relative;}
+.nav-link.active,.nav-link:hover{color:#FDBA18 !important;}
+.nav-link.active::after{content:'';position:absolute;left:0;bottom:-12px;width:100%;height:3px;background:#FDBA18;}
+.hero{padding:110px 0 90px;background:linear-gradient(135deg,#FFFFFF 0%,#EEF3FF 100%);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;right:-120px;top:-120px;width:380px;height:380px;background:radial-gradient(circle,rgba(4,27,84,0.08),transparent 70%);}
+.hero h1{font-size:4.5rem;color:var(--navy);margin-bottom:20px;}
+.hero p{font-size:1.1rem;line-height:1.9;color:#4B5563;max-width:720px;}
+.hero-icon{text-align:center;}
+.hero-icon i{font-size:20rem;color:rgba(4,27,84,0.9);}
+.section{padding:90px 0;}
+.section-title{font-size:2.5rem;color:var(--navy);margin-bottom:18px;}
+.title-line{width:85px;height:5px;background:var(--gold);border-radius:10px;margin-bottom:28px;}
+.subject-card{background:white;padding:35px;border-radius:28px;box-shadow:0 15px 35px rgba(0,0,0,0.05);height:100%;transition:0.3s;}
+.subject-card:hover{transform:translateY(-8px);}
+.subject-icon{width:80px;height:80px;border-radius:50%;background:var(--navy);color:white;display:flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:25px;}
+.subject-card h4{color:var(--navy);margin-bottom:15px;}
+.subject-card p{color:#6B7280;line-height:1.8;margin-bottom:22px;}
+.subject-meta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:25px;}
+.subject-meta span{background:#EEF3FF;padding:10px 18px;border-radius:30px;font-size:0.9rem;font-weight:600;color:var(--navy);}
+.open-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;background:linear-gradient(90deg,#02133D,#041B54);color:white;text-decoration:none;border-radius:14px;font-weight:600;transition:0.3s;}
+.open-btn:hover{background:linear-gradient(90deg,#041B54,#06246E);transform:translateY(-2px);}
+.flipbook-section{background:white;padding:50px;border-radius:32px;box-shadow:0 15px 35px rgba(0,0,0,0.05);}
+.flipbook-preview{background:#EEF3FF;border-radius:28px;padding:40px;text-align:center;}
+.flipbook-preview i{font-size:7rem;color:var(--navy);margin-bottom:20px;}
+.flipbook-preview h3{color:var(--navy);margin-bottom:15px;}
+.flipbook-preview p{color:#6B7280;line-height:1.9;max-width:700px;margin:auto;}
+.features-grid{margin-top:45px;}
+.feature-box{background:#F8FAFC;padding:30px;border-radius:24px;text-align:center;height:100%;}
+.feature-box i{font-size:2.3rem;color:var(--gold);margin-bottom:18px;}
+.feature-box h5{color:var(--navy);margin-bottom:12px;}
+.feature-box p{color:#6B7280;line-height:1.8;}
+.footer{background:linear-gradient(90deg,#02133D,#041B54);padding:55px 0 20px;color:white;}
+.footer-title{font-size:2rem;font-weight:700;margin-bottom:14px;}
+.footer p{color:#E5E7EB;line-height:1.8;}
+.footer-links a{display:block;text-decoration:none;color:#E5E7EB;margin-bottom:10px;}
+.social-icons{display:flex;gap:12px;margin-top:18px;}
+.social-icons a{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;color:white;font-weight:700;}
 .linkedin{background:#0A66C2;}
 .scholar{background:#2563EB;}
 .rg{background:#10B981;}
-
-.copyright{
-margin-top:40px;
-padding-top:20px;
-border-top:1px solid rgba(255,255,255,0.1);
-text-align:center;
-color:#D1D5DB;
-}
-
-@media(max-width:991px){
-.hero h1{
-font-size:3rem;
-}
-
-.hero-icon{
-display:none;
-}
-
-.flipbook-section{
-padding:30px;
-}
-}
+.copyright{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1);text-align:center;color:#D1D5DB;}
+@media(max-width:991px){.hero h1{font-size:3rem;}.hero-icon{display:none;}.flipbook-section{padding:30px;}}
 </style>
 </head>
 <body>
@@ -331,11 +67,9 @@ padding:30px;
 <nav class="navbar navbar-expand-lg navbar-dark">
 <div class="container">
 <a class="navbar-brand" href="#">Dr. Karthikeyan R</a>
-
 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
 <span class="navbar-toggler-icon"></span>
 </button>
-
 <div class="collapse navbar-collapse justify-content-end" id="navMenu">
 <ul class="navbar-nav">
 <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
@@ -359,7 +93,6 @@ padding:30px;
 Interactive academic learning resources, classroom materials, lecture notes and digital study content designed for commerce and management students. The teaching portal integrates structured subject materials with modern digital reading experience.
 </p>
 </div>
-
 <div class="col-lg-5 hero-icon">
 <i class="bi bi-journal-bookmark"></i>
 </div>
@@ -374,6 +107,7 @@ Interactive academic learning resources, classroom materials, lecture notes and 
 
 <div class="row g-4 mt-4">
 
+<!-- SUBJECT 1: Accounting Information Systems -->
 <div class="col-12">
 <div class="subject-card">
 <div class="row align-items-center">
@@ -386,7 +120,7 @@ Interactive academic learning resources, classroom materials, lecture notes and 
 <h4>Accounting Information Systems</h4>
 
 <p>
-Accounting Information Systems focuses on computerized accounting environment, internal controls, ERP systems, governance, system documentation and digital accounting practices. The subject integrates accounting principles with information technology for organizational decision-making and financial reporting. 
+Accounting Information Systems focuses on computerized accounting environment, internal controls, ERP systems, governance, system documentation and digital accounting practices. The subject integrates accounting principles with information technology for organizational decision-making and financial reporting.
 </p>
 
 <div class="subject-meta">
@@ -401,22 +135,31 @@ Accounting Information Systems focuses on computerized accounting environment, i
 <h5 style="color:var(--navy);margin-bottom:20px;font-family:'Inter',sans-serif;font-weight:700;">Available Resources</h5>
 
 <div style="display:flex;flex-direction:column;gap:14px;">
-
 <div class="mt-3">
+<a href="ais-unit1.html" class="btn btn-primary m-1">📘 Unit I</a>
+<a href="ais-unit2.html" class="btn btn-primary m-1">📘 Unit II</a>
+<a href="ais-unit3.html" class="btn btn-primary m-1">📘 Unit III</a>
+</div>
+</div>
 
-<a href="ais-unit1.html" class="btn btn-primary m-1">
-📘 Unit I
-</a>
+</div>
+</div>
 
-<a href="ais-unit2.html" class="btn btn-primary m-1">
-📘 Unit II
-</a>
+</div>
+</div>
+</div>
 
-<a href="ais-unit3.html" class="btn btn-primary m-1">
-📘 Unit III
-</a>
+<!-- SUBJECT 2: Security Analysis and Portfolio Management -->
+<div class="col-12">
+<div class="subject-card">
+<div class="row align-items-center">
 
-<h5>Security Analysis and Portfolio Management</h5>
+<div class="col-lg-8">
+<div class="subject-icon">
+<i class="bi bi-graph-up-arrow"></i>
+</div>
+
+<h4>Security Analysis and Portfolio Management</h4>
 
 <p>
 Security Analysis and Portfolio Management covers investment avenues, risk and return, fundamental and technical analysis, portfolio theory, CAPM, and portfolio revision and evaluation. The subject builds the skills to analyse securities and to construct and evaluate portfolios.
@@ -434,27 +177,21 @@ Security Analysis and Portfolio Management covers investment avenues, risk and r
 <h5 style="color:var(--navy);margin-bottom:20px;font-family:'Inter',sans-serif;font-weight:700;">Available Resources</h5>
 
 <div style="display:flex;flex-direction:column;gap:14px;">
-
 <div class="mt-3">
-
-<a href="sapm-unit1-quiz.html" class="btn btn-primary m-1">
-📝 Unit I Quiz
-</a>
-  
-</div>
-
-  
-</div>
+<a href="sapm-unit1-quiz.html" class="btn btn-primary m-1">📝 Unit I Quiz</a>
 </div>
 </div>
 
 </div>
 </div>
+
+</div>
+</div>
+</div>
+
 </div>
 </div>
 </section>
-
-
 
 <footer class="footer">
 <div class="container">
@@ -464,7 +201,7 @@ Security Analysis and Portfolio Management covers investment avenues, risk and r
 <div class="footer-title">Dr. Karthikeyan R</div>
 <p>
 Department of Commerce<br>
-PSG College of Arts & Science (Autonomous), Coimbatore
+PSG College of Arts &amp; Science (Autonomous), Coimbatore
 </p>
 </div>
 
@@ -483,8 +220,8 @@ PSG College of Arts & Science (Autonomous), Coimbatore
 <div class="col-lg-3">
 <h5 class="mb-4">Teaching Areas</h5>
 <p>Accounting Information Systems</p>
+<p>Security Analysis and Portfolio Management</p>
 <p>Financial Management</p>
-<p>Investment Management</p>
 <p>Research Methodology</p>
 </div>
 
