@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAPM Unit 1 Quiz | Dr. Karthikeyan R</title>
+<style>
+:root{--bg:#f5f7fb;--c:#fff;--t:#1b2433;--m:#5d6b82;--p:#1f4fd8;--ok:#e8f5ec;--ln:#dde3ee}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--t)}
+header{background:var(--p);color:#fff;padding:14px 18px}main{max-width:820px;margin:auto;padding:16px}
+.card{background:var(--c);border:1px solid var(--ln);border-radius:12px;padding:16px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.grid .card{cursor:pointer}.off{opacity:.55;cursor:default!important}
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--ln);margin:14px 0}
+.tabs button{flex:1;background:none;border:0;padding:12px;font-size:16px;color:var(--m);border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button.on{color:var(--p);border-color:var(--p);font-weight:600}
+.sub .tabs button{font-size:15px}
+.btn{background:var(--p);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer}
+input{width:100%;padding:12px;margin:6px 0 12px;border:1px solid var(--ln);border-radius:8px;font-size:16px}
+label.o{display:block;padding:10px;border:1px solid var(--ln);border-radius:8px;margin:6px 0;cursor:pointer}
+label.o:has(input:checked){background:#e9efff;border-color:var(--p)}label.o input{width:auto;margin:0 8px 0 0}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;text-align:left;border-bottom:1px solid var(--ln)}
+tr.me{background:var(--ok);font-weight:600}.crumb{color:var(--m);font-size:14px}.crumb a{color:var(--p);cursor:pointer}
+.score{font-size:34px;font-weight:700;color:var(--p)}
+</style></head><body><div id="app"></div>
+<script>
+const API='https://script.google.com/macros/s/AKfycbxfrFhYd6v7YvuO9fU3wvZ7XoPJJ-YlTSU3uoXtqY5JMp5OEWyfy3DzhxuDX8wTd9QN/exec';
+const SUBJ='SAPM',UNIT='1';
+// [question, CORRECT answer, wrong1, wrong2, wrong3]  (options are shuffled on screen)
+const Q=[
+["Investment is best described as","Commitment of funds now to earn future returns","Spending money on daily consumption","Holding idle cash at home","Repaying all outstanding debts"],
+["The 'return' on an investment refers to","Income plus capital appreciation earned","Only the principal invested","The tax paid on income","The brokerage charged"],
+["Which of the following is a financial investment?","Buying shares of a listed company","Buying a family car for personal use","Paying a monthly electricity bill","Purchasing groceries"],
+["Which of the following is a real (physical) investment?","Buying land for appreciation","Buying a bank fixed deposit","Buying mutual fund units","Buying corporate bonds"],
+["Risk in investment means","Possibility that actual returns differ from expected returns","Certainty of earning the expected return","Absence of any uncertainty","A fixed rate of interest"],
+["The extra return demanded for bearing risk is called","Risk premium","Brokerage","Face value","Dividend yield"],
+["Investment differs from simple saving because it","Puts funds to work to earn a return","Keeps funds fully idle","Never carries any risk","Is done only in gold"],
+["Safety of principal means","Protection of the original amount invested","Guarantee of maximum profit","Freedom from all taxes","Easy borrowing against shares"],
+["Liquidity of an investment refers to","Ease of converting it into cash without much loss","Its face value","Its tax benefit","Its lock-in period"],
+["Which asset is generally the most liquid?","Shares of a large listed company","Agricultural land","Antique collection","Residential plot"],
+["Marketability means","Ease with which an asset can be bought or sold","Safety of principal","Rate of return on bonds","Tax rebate on gains"],
+["The length of time for which funds are committed is the","Investment horizon","Face value","Dividend rate","Credit rating"],
+["Generally, a higher expected return is associated with","Higher risk","Lower risk","No risk","Guaranteed safety"],
+["Tax shelter as a feature of investment means","Investment qualifies for tax benefits or exemptions","Investment is exempt from all regulation","Investment cannot be sold","Investment carries no risk"],
+["An investment that protects against loss of purchasing power is an","Inflation hedge","Lock-in period","Face value","Brokerage"],
+["Capital appreciation as an objective means","Increase in the market value of the investment","Receiving regular interest","Repaying loans early","Reducing taxes paid"],
+["An investor who needs regular income would prefer","Debt instruments paying periodic interest","Unlisted start-up shares","Raw land","Zero-dividend growth stocks"],
+["Safety of capital is the main objective of a","Risk-averse investor","Aggressive investor","Speculator","Risk-seeking investor"],
+["Hedging against inflation is mainly done by investing in","Assets whose value rises with prices","Cash kept at home","Non-interest accounts","Idle currency"],
+["Building funds for retirement is an example of the objective of","Wealth creation","Day trading","Arbitrage","Short selling"],
+["Tax planning as an investment objective aims to","Reduce tax liability through eligible investments","Avoid all legal compliance","Earn only speculative gains","Maximise brokerage"],
+["Which objectives are usually in trade-off?","Maximum return and maximum safety","Marketability and liquidity","Safety and stability","Income and regular payment"],
+["The liquidity objective means the investor wants","Ready access to cash when needed","To lock funds for decades","To avoid all returns","To invest only in real estate"],
+["The time horizon of an investor is generally","Long-term","Very short-term","Intraday only","Zero"],
+["Speculation is characterised by","High risk with expectation of quick gains","Low risk and long holding","Guaranteed returns","Regular fixed income"],
+["An investor bases decisions mainly on","Fundamental analysis of the security","Rumours and tips","Gut feeling only","Daily price whims"],
+["A speculator mainly relies on","Price movements and market sentiment","Long-term dividends","Company's asset base only","Government guarantees"],
+["Regarding the source of return,","Investors seek income and growth, speculators seek gains from price changes","Speculators seek dividends, investors seek price changes","Both seek only dividends","Neither seeks returns"],
+["Intraday trading is an example of","Speculation","Long-term investment","Retirement planning","Fixed deposit"],
+["Investors generally use","Their own savings","Largely borrowed funds","Maximum leverage","Only others' money"],
+["Which statement on risk appetite is correct?","Speculators accept higher risk than investors","Investors accept higher risk than speculators","Both accept zero risk","Speculators avoid all risk"],
+["Gambling differs from speculation because gambling","Creates a new risk with no economic value","Is based on company analysis","Is always long-term","Gives guaranteed returns"],
+["An investor who avoids risk and prefers safety is a","Conservative investor","Aggressive investor","Speculator","Day trader"],
+["Aggressive investors are willing to","Take high risk for higher returns","Avoid all risk","Hold only government bonds","Keep funds in a savings account"],
+["A moderate investor seeks","A balance between risk and return","Maximum risk","Zero risk","Only quick gains"],
+["Institutional investors include","Mutual funds and insurance companies","Salaried individuals only","Small retailers only","Students"],
+["Retail investors are","Individuals investing small amounts","Large banks","Pension funds","Foreign central banks"],
+["FII stands for","Foreign Institutional Investor","Fixed Income Instrument","Financial Index Indicator","Federal Investment Institution"],
+["Which of the following is an institutional investor?","Life Insurance Corporation","A salaried employee","A student","A small shopkeeper"],
+["Risk-averse investors typically choose","Bank deposits and government securities","Penny stocks","Derivatives","Speculative options"],
+["Investors classified by risk attitude are","Conservative, moderate and aggressive","Buyers and sellers only","Domestic and foreign only","Large and small only"],
+["A portfolio is","A combination of securities held by an investor","A single share","A bank account","A loan agreement"],
+["Portfolio management refers to","Selecting and managing a mix of investments to meet goals","Buying only one security","Avoiding all investments","Managing a company's payroll"],
+["Modern portfolio theory was introduced in 1952 by","Harry Markowitz","Adam Smith","John Keynes","Benjamin Graham"],
+["Diversification aims to","Reduce risk by spreading investments","Maximise risk","Eliminate all returns","Concentrate funds in one asset"],
+["The first phase of portfolio management is","Security analysis","Portfolio revision","Portfolio evaluation","Portfolio execution"],
+["Examining individual securities for risk and return is","Security analysis","Portfolio revision","Portfolio evaluation","Portfolio selection"],
+["Choosing the best portfolio from the feasible set is","Portfolio selection","Security analysis","Portfolio evaluation","Portfolio revision"],
+["Periodically changing the portfolio mix is","Portfolio revision","Security analysis","Portfolio selection","Portfolio analysis"],
+["Measuring portfolio performance against a benchmark is","Portfolio evaluation","Portfolio selection","Security analysis","Portfolio revision"]
+];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let st={page:'home',tab:'material',sub:'take',phase:'intro',user:null,qs:[],score:null};
+const set=o=>{Object.assign(st,o);render();scrollTo(0,0)};
+function render(){
+ let h='<header><b>🎓 Dr. Karthikeyan R · Learning Hub</b></header><main>';
+ if(st.page=='home'){
+  h+=`<h2>Subjects</h2><div class="grid"><div class="card" onclick="set({page:'unit'})"><h3>Security Analysis &amp; Portfolio Management</h3><p class="crumb">23CMA624N · III B.Com CMA</p></div><div class="card off"><h3>More subjects</h3><p class="crumb">Coming soon</p></div></div>`;
+ }else{
+  h+=`<p class="crumb"><a onclick="set({page:'home'})">Subjects</a> › SAPM › Unit 1</p><h2>Unit 1 · Management of Portfolio</h2>
+  <div class="tabs"><button class="${st.tab=='material'?'on':''}" onclick="set({tab:'material'})">📘 Material</button><button class="${st.tab=='quiz'?'on':''}" onclick="set({tab:'quiz'})">📝 Quiz</button></div>`;
+  h+=st.tab=='material'?material():quiz();
+ }
+ $('#app').innerHTML=h+'</main>';
+ if(st.page=='unit'&&st.tab=='quiz'&&st.sub=='board')loadBoard();
+}
+function material(){return `<div class="card"><h3>Topics covered</h3><p>Investments – meaning, features, objectives · Investment vs Speculation · Types of Investors · Portfolio Management – meaning, phases, evolution</p><p class="crumb">Flipbook / notes link will appear here.</p></div>`}
+function quiz(){
+ let h=`<div class="sub"><div class="tabs"><button class="${st.sub=='take'?'on':''}" onclick="set({sub:'take'})">Take Quiz</button><button class="${st.sub=='board'?'on':''}" onclick="set({sub:'board'})">Leaderboard</button></div></div>`;
+ if(st.sub=='board')return h+`<div class="card" id="board">Loading…</div>`;
+ if(st.phase=='intro'){
+  if(st.score!=null)h+=`<div class="card"><p>Submitted, ${esc(st.user.name)}!</p><div class="score">${st.score} / ${Q.length}</div><p><button class="btn" onclick="set({sub:'board'})">View Leaderboard</button></p></div>`;
+  return h+`<div class="card"><h3>Unit 1 Quiz</h3><p>${Q.length} multiple-choice questions · 4 options each</p><button class="btn" onclick="set({phase:'form'})">Take Quiz</button></div>`;
+ }
+ if(st.phase=='form')return h+`<div class="card"><h3>Enter your details</h3><input id="nm" placeholder="Your name (add Roll No if you like)" autocomplete="name"><button class="btn" onclick="begin()">Start</button></div>`;
+ return h+st.qs.map((q,i)=>`<div class="card"><b>${i+1}. ${esc(q.q)}</b>${q.o.map(o=>`<label class="o"><input type="radio" name="q${i}" value="${esc(o)}">${esc(o)}</label>`).join('')}</div>`).join('')+`<button class="btn" onclick="submitQ()">Submit</button>`;
+}
+function begin(){
+ const name=$('#nm').value.trim();
+ if(!name){alert('Please enter your name');return}
+ set({user:{name},score:null,phase:'quiz',qs:shuf(Q).map(([q,c,...w])=>({q,c,o:shuf([c,...w])}))});
+}
+function submitQ(){
+ let s=0;st.qs.forEach((q,i)=>{const r=document.querySelector(`input[name=q${i}]:checked`);if(r&&r.value===q.c)s++});
+ fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({subject:SUBJ,unit:UNIT,name:st.user.name,score:s,total:Q.length})}).catch(()=>{});
+ set({phase:'intro',sub:'take',score:s});
+}
+async function loadBoard(){
+ const b=$('#board');
+ try{
+  const r=await (await fetch(`${API}?subject=${SUBJ}&unit=${UNIT}`)).json(),best={};
+  r.forEach(x=>{const k=String(x.name).toLowerCase();if(!best[k]||x.score>best[k].score)best[k]=x});
+  const rows=Object.values(best).sort((a,b)=>b.score-a.score);
+  b.innerHTML=rows.length?`<table><tr><th>Rank</th><th>Name</th><th>Score</th></tr>${rows.map((x,i)=>`<tr class="${st.user&&String(x.name).toLowerCase()==st.user.name.toLowerCase()?'me':''}"><td>${i+1}</td><td>${esc(x.name)}</td><td>${x.score}/${x.total}</td></tr>`).join('')}</table>`:'No scores yet. Be the first!';
+ }catch(e){b.textContent='Leaderboard could not load. Check your internet connection and try again.'}
+}
+render();
+</script></body></html>
