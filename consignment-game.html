@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consignment Shop Simulator</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3f1e4;--ink:#1c2b4a;--rule:#c9d3c0;--margin:#c0392b;--ok:#1f7a4d;--bad:#b3261e;--card:#fbfaf1;--mute:#5d6678}
+@media (prefers-color-scheme:dark){:root{--paper:#16201c;--ink:#e6ecdf;--rule:#2b3a33;--margin:#e0705f;--ok:#58c58e;--bad:#ff8a80;--card:#1d2a25;--mute:#9aa8a0}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Newsreader",Georgia,serif;font-size:18px;line-height:1.5;color:var(--ink);background:var(--paper);
+background-image:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);min-height:100vh;
+padding:16px 16px 40px 44px;position:relative;font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;left:30px;top:0;bottom:0;width:2px;background:var(--margin);opacity:.7}
+main{max-width:620px;margin:0 auto}
+h1{font-size:30px;line-height:1.1;margin:8px 0 4px}
+h2{font-size:22px;margin:0 0 8px}
+p{margin:0 0 10px}
+.mute{color:var(--mute);font-size:16px}
+.bar{display:flex;justify-content:space-between;gap:8px;font-size:16px;margin-bottom:10px;flex-wrap:wrap}
+.card{background:var(--card);border:1.5px solid var(--ink);border-radius:4px;padding:14px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse}
+td{padding:3px 0;border-bottom:1px dotted var(--rule)}
+td:last-child{text-align:right;font-weight:600}
+label{display:block;font-weight:600;margin-bottom:6px}
+.row{display:flex;gap:8px;align-items:center}
+input{font:inherit;width:100%;padding:10px;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);color:var(--ink)}
+button{font:inherit;font-weight:600;padding:11px 16px;border:1.5px solid var(--ink);border-radius:4px;background:var(--ink);color:var(--paper);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--margin);outline-offset:2px}
+.fb{margin-top:10px;padding:10px;border-left:4px solid var(--ink);background:var(--paper)}
+.fb.ok{border-color:var(--ok)}.fb.bad{border-color:var(--bad)}
+.big{font-size:44px;font-weight:700;line-height:1}
+.dots span{display:inline-block;width:12px;height:12px;border:1.5px solid var(--ink);border-radius:50%;margin-right:4px}
+.dots span.on{background:var(--ink)}
+.hint{color:var(--mute);font-size:16px;margin-top:8px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+(function(){
+var app=document.getElementById("app");
+var TOTAL=5,round=0,step=0,score=0,streak=0,best=0,cs=null,hintUsed=false,answered=false;
+var ranks=[[0,"Trainee consignee"],[200,"Junior accountant"],[400,"Senior accountant"],[550,"Chartered consignor"]];
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function inr(n){return "₹"+Math.round(n).toLocaleString("en-IN")}
+function newCase(){
+  var N=pick([50,100,200]),C=pick([100,150,200,250,300,400]),F=N*pick([2,3,4,5]),E=N*pick([1,2,3]);
+  var S=N*pick([0.6,0.7,0.8]),P=C+pick([40,50,60,70,80,100]),com=pick([5,10]);
+  S=Math.round(S);
+  while((S*P*com/100)%1!==0){P+=10}
+  var cost=N*C,sales=S*P,comm=sales*com/100,unit=(cost+F+E)/N,close=(N-S)*unit;
+  var profit=sales+close-(cost+F+E+comm);
+  return {N:N,C:C,F:F,E:E,S:S,P:P,com:com,cost:cost,sales:sales,comm:comm,unit:unit,close:close,profit:profit};
+}
+function caseCard(){
+  var c=cs;
+  return '<div class="card"><h2>Case '+(round+1)+' of '+TOTAL+'</h2><table>'+
+  '<tr><td>Goods sent on consignment</td><td>'+c.N+' units at '+inr(c.C)+'</td></tr>'+
+  '<tr><td>Consignor paid freight and insurance</td><td>'+inr(c.F)+'</td></tr>'+
+  '<tr><td>Consignee paid unloading and godown rent</td><td>'+inr(c.E)+'</td></tr>'+
+  '<tr><td>Units sold by consignee</td><td>'+c.S+' at '+inr(c.P)+'</td></tr>'+
+  '<tr><td>Consignee’s commission</td><td>'+c.com+'% on sales</td></tr></table></div>';
+}
+var steps=[
+ {q:"What is the value of the closing stock?",key:"close",
+  hint:"Unsold units × cost per unit. Cost per unit includes the freight and the consignee’s godown expenses, spread over all units sent.",
+  why:function(c){return "Cost per unit = ("+inr(c.cost)+" + "+inr(c.F)+" + "+inr(c.E)+") ÷ "+c.N+" = "+inr(c.unit)+". Unsold "+(c.N-c.S)+" units × "+inr(c.unit)+" = "+inr(c.close)+"."}},
+ {q:"How much commission is due to the consignee?",key:"comm",
+  hint:"Commission is a percentage of sales made, not of goods sent.",
+  why:function(c){return "Sales = "+c.S+" × "+inr(c.P)+" = "+inr(c.sales)+". Commission = "+c.com+"% × "+inr(c.sales)+" = "+inr(c.comm)+"."}},
+ {q:"What is the profit on consignment?",key:"profit",
+  hint:"Sales + closing stock − (goods sent + both expenses + commission).",
+  why:function(c){return inr(c.sales)+" + "+inr(c.close)+" − ("+inr(c.cost)+" + "+inr(c.F)+" + "+inr(c.E)+" + "+inr(c.comm)+") = "+inr(c.profit)+"."}}
+];
+function dots(){var s="";for(var i=0;i<3;i++)s+='<span class="'+(i<step||(answered&&i===step)?"on":"")+'"></span>';return '<span class="dots">'+s+'</span>'}
+function bar(){return '<div class="bar"><span>Score '+score+'</span><span>Streak '+streak+'</span>'+dots()+'</div>'}
+function start(){
+  round=0;score=0;streak=0;best=0;next(true);
+}
+function next(fresh){
+  if(fresh||step>=3){cs=newCase();step=0;if(!fresh)round++}
+  if(round>=TOTAL){return end()}
+  answered=false;hintUsed=false;draw();
+}
+function draw(){
+  var s=steps[step];
+  app.innerHTML=bar()+caseCard()+
+  '<div class="card"><label for="a">'+s.q+'</label><div class="row"><input id="a" type="number" inputmode="decimal" placeholder="Enter amount in ₹" autocomplete="off"><button id="go">Check</button></div>'+
+  '<div id="hintbox" class="hint"><button class="ghost" id="hb" type="button">Show hint (−5)</button></div><div id="fb"></div></div>';
+  var inp=document.getElementById("a");inp.focus();
+  document.getElementById("go").onclick=check;
+  inp.onkeydown=function(e){if(e.key==="Enter")check()};
+  document.getElementById("hb").onclick=function(){
+    if(!hintUsed){hintUsed=true;score=Math.max(0,score-5)}
+    document.getElementById("hintbox").textContent=s.hint;
+    app.firstChild.firstChild.textContent="Score "+score;
+  };
+}
+function check(){
+  if(answered)return;
+  var inp=document.getElementById("a"),v=parseFloat(inp.value);
+  if(isNaN(v)){document.getElementById("fb").innerHTML='<div class="fb bad">Type a number first.</div>';return}
+  var s=steps[step],right=Math.abs(v-cs[s.key])<1;answered=true;
+  var pts=0;
+  if(right){streak++;best=Math.max(best,streak);pts=10+(hintUsed?0:5)+Math.min(streak,5);score+=pts}else{streak=0}
+  inp.disabled=true;document.getElementById("go").disabled=true;
+  var last=step===2,lastRound=round===TOTAL-1;
+  var label=last?(lastRound?"See result":"Next case"):"Next step";
+  var msg=right?'Correct. +'+pts+' points.':'Not quite. The answer is '+inr(cs[s.key])+'.';
+  document.getElementById("fb").innerHTML='<div class="fb '+(right?"ok":"bad")+'"><p><strong>'+msg+'</strong></p><p>'+s.why(cs)+'</p>'+
+   (last&&cs.profit<0?'<p>This is a loss on consignment.</p>':'')+'<button id="nx">'+label+'</button></div>';
+  document.getElementById("nx").onclick=function(){step++;next(false)};
+  document.getElementById("nx").focus();
+  var b=app.querySelector(".bar");b.outerHTML=bar();
+}
+function end(){
+  var r=ranks[0][1];for(var i=0;i<ranks.length;i++)if(score>=ranks[i][0])r=ranks[i][1];
+  app.innerHTML='<div class="card"><h2>Books closed</h2><div class="big">'+score+'</div><p class="mute">points · best streak '+best+'</p><p>Your rank: <strong>'+r+'</strong></p>'+
+  '<p class="mute">Full marks need correct answers to all 15 steps with no hints. Each play uses fresh numbers.</p><button id="again">Play again</button></div>';
+  document.getElementById("again").onclick=start;
+}
+app.innerHTML='<h1>Consignment Shop Simulator</h1><p class="mute">Faculty of Commerce</p>'+
+'<div class="card"><p>You are the consignor’s accountant. Each of the 5 cases has 3 steps: value the closing stock, find the consignee’s commission, then work out the profit on consignment.</p>'+
+'<p class="mute">Correct answer: 10 points, plus 5 with no hint, plus a streak bonus. A hint costs 5 points.</p><button id="st">Start</button></div>';
+document.getElementById("st").onclick=start;
+})();
+</script>
+</body>
+</html>
